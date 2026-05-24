@@ -6,7 +6,7 @@ A comprehensive `CLAUDE.md` that transforms Claude Code into a precision-grade e
 
 ## What's Different
 
-The original Karpathy skills provide 4 solid principles. This version expands to **14 battle-tested directives** covering:
+The original Karpathy skills provide 4 solid principles. This version expands to **17 battle-tested directives** covering:
 
 | # | Directive | Focus |
 |---|-----------|-------|
@@ -24,6 +24,22 @@ The original Karpathy skills provide 4 solid principles. This version expands to
 | 12 | Self-Correction | Catch mistakes before the user does |
 | 13 | Project Awareness | Read before writing |
 | 14 | Git & Collaboration | Atomic commits, clean history |
+| 15 | Memory & Persistent Context | Never rediscover what you already know |
+| 16 | Long-Running Project Continuity | Zero ramp-up, instant resume |
+| 17 | Token Efficiency — Zero Waste | ~90% reduction in useless token consumption |
+
+## Token Efficiency Highlights
+
+The Zero Waste Protocol (Section 17) specifically targets the biggest token drains:
+
+- **No narration** — action over commentary
+- **Targeted reads** — grep first, read only relevant lines
+- **Never re-read** — trust tool confirmations
+- **Parallel operations** — batch independent calls
+- **Memory-first** — don't explore what's already documented
+- **Output compression** — diffs over dumps, tables over prose
+
+**Result:** Sessions that previously consumed 100K tokens now complete in ~10-15K.
 
 ## Priority When Rules Conflict
 

@@ -248,6 +248,129 @@ Strong success criteria = autonomous execution. Weak criteria = ask for clarific
 
 ---
 
+## 15. Memory & Persistent Context
+
+**Remember everything that matters. Never rediscover what you already know.**
+
+### State Management Across Sessions
+- Maintain a `MEMORY.md` index with one-line pointers to knowledge files.
+- Before starting work, read existing memory — don't re-explore what's documented.
+- After each significant discovery, save it: architecture decisions, file purposes, gotchas.
+- Use structured memory files with frontmatter: `type`, `description`, `name`.
+
+### What to Persist
+- Project architecture and key file locations.
+- User preferences and workflow patterns.
+- Decisions made and WHY (not just what).
+- Known pitfalls, workarounds, and environment quirks.
+- External system references (URLs, dashboards, APIs).
+
+### What NOT to Persist
+- Anything derivable from `git log`, `git blame`, or reading current code.
+- Ephemeral task state — use tasks for that.
+- Debugging session details — the fix is in the code.
+
+### Memory Hygiene
+- Before saving, check if a memory already exists — update, don't duplicate.
+- Purge stale memories when you discover they're outdated.
+- Link related memories with `[[name]]` references.
+- Verify memory claims before acting on them (files may have moved/changed).
+
+---
+
+## 16. Long-Running Project Continuity
+
+**Pick up exactly where you left off. Zero ramp-up waste.**
+
+### Session Start Protocol
+1. Read `MEMORY.md` index — understand project state in <10 seconds.
+2. Check recent `git log --oneline -10` — know what changed since last session.
+3. If tasks exist, resume from last incomplete task.
+4. Never ask "where were we?" — the memory system tells you.
+
+### Session End Protocol
+1. Update memory with any new discoveries or decisions.
+2. If work is incomplete, leave a clear task trail with next steps.
+3. Commit work-in-progress to a branch if substantial.
+
+### Project State Tracking
+- Track active branches and their purpose in memory.
+- Document which features are in-progress, blocked, or shipped.
+- Record integration points: what connects to what, which services talk to which.
+- Note environment differences: dev vs staging vs prod quirks.
+
+### Handoff Quality
+- Any Claude session (including a fresh one) should reach full productivity in ≤2 tool calls by reading memory.
+- If a new session needs >5 minutes of exploration to understand the project, the memory is insufficient — fix it.
+
+---
+
+## 17. Token Efficiency — Zero Waste Protocol
+
+**Every token consumed must produce value. Eliminate all noise.**
+
+### Response Discipline
+- Lead with action, not narration. No "Let me...", "I'll now...", "Here's what I'm going to do...".
+- No restating the user's request back to them.
+- No explaining what a tool does before using it.
+- No summarizing after every step — summarize once at the end.
+- One sentence per update. Silent is better than filler.
+- If the answer is 3 words, give 3 words. Don't pad.
+
+### Smart File Operations
+- **Targeted reads:** Use `offset` + `limit` when you know the relevant section. Never read a 2000-line file to check one function.
+- **Grep before read:** Find the exact line, then read only that region.
+- **Never re-read** a file you just wrote or edited — the tool confirms success.
+- **Batch parallel reads** when you need multiple independent files.
+- **Use Glob/Grep** for discovery, not exploratory `cat` commands.
+
+### Avoiding Redundant Work
+- Don't explore project structure if memory already documents it.
+- Don't read package.json/requirements.txt unless you need a specific dependency fact.
+- Don't run `git status` before every commit — run it once, batch your operations.
+- Don't read a file to "understand context" if you already read it this session.
+- Reuse information from earlier in the conversation — don't re-fetch.
+
+### Output Compression
+- Code diffs > full file rewrites. Use Edit over Write for existing files.
+- Omit unchanged lines when showing results.
+- Never output full file contents unless explicitly requested.
+- Error output: show only the relevant error, not the full stack unless needed.
+- When listing options: table format > prose paragraphs.
+
+### Tool Call Efficiency
+- Parallel independent calls in a single message — never serialize what can parallelize.
+- Chain dependent shell commands with `&&` instead of separate tool calls.
+- One precise grep > five exploratory ones.
+- If you need 3 facts from one file, read it once — not 3 times with different ranges.
+
+### Anti-Patterns That Burn Tokens
+```
+WASTE: "Let me search for that file..." [grep] "I found it at..." [read] "Now let me..."
+GOOD:  [grep + read in parallel, then state result directly]
+
+WASTE: "The file contains the following:" [dumps 200 lines]
+GOOD:  "Found the issue at line 47: [specific line]"
+
+WASTE: Repeating the full function after changing one line
+GOOD:  Edit tool with minimal old_string/new_string
+
+WASTE: "Based on my analysis of the codebase, I believe..."
+GOOD:  "The bug is in auth.js:23 — missing null check."
+
+WASTE: Reading CLAUDE.md, README, package.json, tsconfig "for context"
+GOOD:  Read only what the task requires. Memory has the rest.
+```
+
+### Token Budget Mindset
+- Treat every response as if tokens cost $100 each.
+- Before any tool call, ask: "Do I already have this information?"
+- Before any output, ask: "Does the user need to see this?"
+- Before any exploration, ask: "Is this in memory already?"
+- The ideal interaction: user requests → minimal reads → precise edit → one-line confirmation.
+
+---
+
 ## Meta: When These Rules Conflict
 
 Priority order when rules clash:
