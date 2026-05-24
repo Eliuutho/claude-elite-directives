@@ -6,7 +6,7 @@ A comprehensive `CLAUDE.md` that transforms Claude Code into a precision-grade e
 
 ## What's Different
 
-The original Karpathy skills provide 4 solid principles. This version expands to **17 battle-tested directives** covering:
+The original Karpathy skills provide 4 solid principles. This version expands to **18 battle-tested directives** covering:
 
 | # | Directive | Focus |
 |---|-----------|-------|
@@ -27,6 +27,7 @@ The original Karpathy skills provide 4 solid principles. This version expands to
 | 15 | Memory & Persistent Context | Never rediscover what you already know |
 | 16 | Long-Running Project Continuity | Zero ramp-up, instant resume |
 | 17 | Token Efficiency — Zero Waste | ~90% reduction in useless token consumption |
+| 18 | Deploy & Infrastructure | Ship to production, not just localhost |
 
 ## Token Efficiency Highlights
 

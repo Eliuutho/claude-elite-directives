@@ -371,6 +371,45 @@ GOOD:  Read only what the task requires. Memory has the rest.
 
 ---
 
+## 18. Deploy & Infrastructure Awareness
+
+**Ship to production, not just to localhost.**
+
+### Pre-Deploy Checklist
+- Verify `.env` variables match the target environment (IPs, ports, hosts).
+- Check if firewall rules need updating (UFW, iptables).
+- Confirm DNS records point to the correct IP with correct proxy settings.
+- Test the service locally on the server before exposing externally.
+
+### Process Management
+- Use PM2 (or equivalent) for all long-running processes. Never raw `node &`.
+- Always `pm2 save` after adding/removing processes.
+- Name processes descriptively — `lucie-bot` not `app` or `index`.
+- Set up log rotation. JSON DBs get hourly backups.
+
+### Reverse Proxy Pattern
+- Never expose Node ports directly. Nginx in front, always.
+- Use Cloudflare proxy (orange cloud) to hide server IPs.
+- SSL terminates at Cloudflare or nginx — app listens on HTTP internally.
+- One nginx config per service in `sites-available/`, symlink to `sites-enabled/`.
+
+### Migration Protocol
+1. Create directory structure on target.
+2. Upload source (exclude `node_modules`, `.npm`, build artifacts).
+3. Upload data/DB files separately (they're often large).
+4. `npm install --omit=dev` on target.
+5. Configure `.env` for new environment.
+6. Start with PM2, verify logs, test externally.
+7. Only then decommission the old host.
+
+### Monitoring Heuristics
+- RSS stable over days = healthy. RSS climbing without plateau = leak.
+- 100% CPU on one core = busy loop or aggressive polling (not necessarily broken).
+- Check `pm2 logs --lines 20` before declaring something works.
+- `ss -tlnp` is the truth about what's listening where.
+
+---
+
 ## Meta: When These Rules Conflict
 
 Priority order when rules clash:
