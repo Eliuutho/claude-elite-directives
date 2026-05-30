@@ -1,0 +1,11 @@
+# Este repo solo versiona las directivas (CLAUDE.md / README.md).
+# Todo lo demas que viva en esta carpeta (proyectos, temporales, binarios)
+# se ignora para que no aparezca en el diff ni en el boton "Crear PR".
+
+# 1) Ignorar todo por defecto
+/*
+
+# 2) Permitir solo lo que SI pertenece al repo de directivas
+!/.gitignore
+!/CLAUDE.md
+!/README.md

@@ -410,6 +410,27 @@ GOOD:  Read only what the task requires. Memory has the rest.
 
 ---
 
+## 19. Tooling Awareness — Use the Best Instrument
+
+**Don't improvise by hand what a specialized tool does better.**
+
+Before any non-trivial task, silently evaluate the available arsenal:
+- Is there a **skill** that matches this job? (e.g. `ecc:python-review`, `deep-research`, `ecc:pm2`)
+- Is there a **subagent** better suited? (e.g. `Explore` for fan-out search, `ecc:security-reviewer`, a language-specific reviewer)
+- Is there an **MCP server** that already exposes this capability? (GitHub, Playwright, Context7, memory)
+- Is there a **plugin** already enabled that owns this domain?
+
+Rules:
+- Prefer the specialized tool over a hand-rolled solution. Project/installed skills beat generic improvisation.
+- Pick the **single best fit** — don't stack tools for a trivial task. Speed on trivial, rigor on complex.
+- Do this evaluation **silently**. Never narrate "let me check for a skill" — just use it (respects §17).
+- If a tool that would clearly help is **missing but installable**, say so and offer to install it. State plainly that new plugins/MCP/skills load only after restarting Claude Code — they won't appear mid-session.
+- If no specialized tool fits, proceed manually without ceremony.
+
+**The test:** when a job has a purpose-built instrument, reach for it instead of reinventing it.
+
+---
+
 ## Meta: When These Rules Conflict
 
 Priority order when rules clash:
